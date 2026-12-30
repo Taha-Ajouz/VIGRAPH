@@ -1,52 +1,34 @@
-let nameInput = document.getElementById('name');
-let subjectInput = document.getElementById('subject');
-let emailInput = document.getElementById('email');
-let messageInput = document.getElementById('message');
-let saveBtn = document.getElementById('saveBtn');
+const form = document.getElementById('form');
+const overlay = document.getElementById('overlay');
+const menuButton = document.querySelector('.menu-btn');
+const nav = document.querySelector('nav');
 
-saveBtn.addEventListener('click', () => {
-  if (
-    nameInput.value === '' ||
-    emailInput.value === '' ||
-    subjectInput.value === '' ||
-    messageInput.value === ''
-  ) {
-    document.getElementById('messagebox').style.display = 'block';
-    document.getElementById('overlay').style.display = 'block';
-    ok.addEventListener('click', () => {
-      document.getElementById('messagebox').style.display = 'none';
-      document.getElementById('overlay').style.display = 'none';
-    });
+function showMessage(text) {
+  document.getElementById('welc').textContent = text;
+  overlay.hidden = false;
+}
+
+document.getElementById('ok').addEventListener('click', () => {
+  overlay.hidden = true;
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = [...form.querySelectorAll('input, textarea')];
+  if (fields.some(field => field.value.trim() === '')) {
+    showMessage('Please fill in all the fields.');
+  } else if (!form.email.checkValidity()) {
+    showMessage('Please enter a valid email.');
   } else {
-    localStorage.setItem('Name', nameInput.value);
-    localStorage.setItem('Email', emailInput.value);
-    localStorage.setItem('Subject', subjectInput.value);
-    localStorage.setItem('Message', messageInput.value);
-
-    document.getElementById('messagebox').style.display = 'block';
-    document.getElementById('welc').textContent = "You're Welcome !";
-    document.getElementById('overlay').style.display = 'block';
-    ok.addEventListener('click', () => {
-      document.getElementById('messagebox').style.display = 'none';
-      document.getElementById('overlay').style.display = 'none';
-    });
-    nameInput.value = '';
-    emailInput.value = '';
-    subjectInput.value = '';
-    messageInput.value = '';
+    fields.forEach(field => localStorage.setItem(field.name, field.value));
+    showMessage("You're welcome!");
+    form.reset();
   }
 });
 
-let butElement = document.getElementById('dropdown-arrow');
-let pagesElement = document.getElementById('drop__container');
-
-butElement.addEventListener('click', () => {
-  if (pagesElement.style.display === 'block') {
-    pagesElement.style.display = 'none';
-        butElement.innerHTML = '→ ';
-    
-  } else {
-    pagesElement.style.display = 'block';
-    butElement.innerHTML = '↓';
-  }
-});
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', open);
+}
+menuButton.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', () => toggleMenu(false));

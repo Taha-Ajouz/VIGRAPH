@@ -59,7 +59,7 @@ footer p { max-width: 440px; font-size: 0.9rem; }
 #messagebox { width: 100%; max-width: 340px; padding: 28px; text-align: center; border-radius: 22px; background: #1d1d26; font-size: 1.15rem; }
 #messagebox .btn { margin-top: 18px; }
 
-@media (max-width: 800px) {
+@media (max-width: 800px), (pointer: coarse) and (min-width: 600px) and (max-aspect-ratio: 3/5) {
   .menu-btn { display: block; }
   nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: #0a0a0d; border-bottom: 1px solid #26262f; }
   nav.open { display: flex; }
@@ -70,3 +70,19 @@ footer p { max-width: 440px; font-size: 0.9rem; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* phones, including ones that report a wide screen */
+@media (max-width: 700px), (pointer: coarse) and (min-width: 600px) and (max-aspect-ratio: 3/5) {
+  .menu-btn { display: block; }
+  .hero { min-height: 0; justify-content: flex-start; gap: 12px; padding: 0 16px 36px; background: none; }
+  .hero::before { content: ''; align-self: stretch; margin: 0 -16px 6px; aspect-ratio: 4 / 3; background: linear-gradient(transparent 60%, #0a0a0d), url(lapoot.jpeg) center / cover; }
+  h1 { font-size: 3rem; }
+  .section { padding: 36px 16px; }
+  h2 { font-size: 2rem; }
+  .gallery { gap: 10px; }
+  .gallery img { aspect-ratio: 1; border-radius: 14px; }
+  .contact { grid-template-columns: 1fr; }
+  iframe { height: 200px; }
+  .hire { padding: 56px 16px; }
+}
+@media (pointer: coarse) and (min-width: 600px) and (max-aspect-ratio: 3/5) { html { zoom: 2.2; } }
